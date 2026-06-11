@@ -1,0 +1,295 @@
+<button class="tabbtn" onclick="show('savings', this)">💰 Savings</button>
+
+<div id="savings" class="tab" style="display:none;">
+    <div class="card">
+        <h2>💰 Savings Tracker</h2>
+
+        <input id="needInput" placeholder="Need (e.g. School Supplies)">
+        <button class="add" onclick="addNeed()">Add Need</button>
+
+        <div id="needList"></div>
+
+        <hr>
+
+        <input id="wantInput" placeholder="Want (e.g. New Shoes)">
+        <button class="add" onclick="addWant()">Add Want</button>
+
+        <div id="wantList"></div>
+
+        <hr>
+
+        <input id="saveAmount" type="number" placeholder="Amount Saved">
+        <button class="add" onclick="addSavings()">Save Money</button>
+
+        <h3>Total Savings: ₱<span id="totalSavings">0</span></h3>
+    </div>
+</div>
+
+<script>
+
+let needs = JSON.parse(localStorage.getItem("needs") || "[]");
+let wants = JSON.parse(localStorage.getItem("wants") || "[]");
+let savings = Number(localStorage.getItem("savings") || 0);
+
+function addNeed(){
+    const value = document.getElementById("needInput").value;
+    if(!value) return;
+
+    needs.push(value);
+    localStorage.setItem("needs", JSON.stringify(needs));
+    document.getElementById("needInput").value = "";
+
+    renderNeeds();
+}
+
+function renderNeeds(){
+    const box = document.getElementById("needList");
+    box.innerHTML = "";
+
+    needs.forEach(item=>{
+        box.innerHTML += `<div class="item">📚 ${item}</div>`;
+    });
+}
+
+function addWant(){
+    const value = document.getElementById("wantInput").value;
+    if(!value) return;
+
+    wants.push(value);
+    localStorage.setItem("wants", JSON.stringify(wants));
+    document.getElementById("wantInput").value = "";
+
+    renderWants();
+}
+
+function renderWants(){
+    const box = document.getElementById("wantList");
+    box.innerHTML = "";
+
+    wants.forEach(item=>{
+        box.innerHTML += `<div class="item">🎁 ${item}</div>`;
+    });
+}
+
+function addSavings(){
+    const amount = Number(document.getElementById("saveAmount").value);
+
+    if(!amount) return;
+
+    savings += amount;
+
+    localStorage.setItem("savings", savings);
+
+    document.getElementById("saveAmount").value = "";
+
+    updateSavings();
+}
+
+function updateSavings(){
+    document.getElementById("totalSavings").innerText = savings;
+}
+
+window.addEventListener("load", ()=>{
+    renderNeeds();
+    renderWants();
+    updateSavings();
+});
+
+</script>
+
+
+<button class="tabbtn" onclick="show('pomodoro', this)">⏰ Focus</button>
+
+<div id="pomodoro" class="tab" style="display:none;">
+<div class="card">
+<h2>⏰ Focus Timer</h2>
+
+<div class="timer" id="pomodoroTimer">25:00</div>
+
+<button class="add" onclick="startPomodoro()">Start</button>
+<button class="add" onclick="resetPomodoro()">Reset</button>
+
+</div>
+</div>
+
+let pomodoroTime = 1500;
+let pomodoroInterval;
+
+function startPomodoro(){
+clearInterval(pomodoroInterval);
+
+pomodoroInterval = setInterval(()=>{
+pomodoroTime--;
+
+let min = Math.floor(pomodoroTime/60);
+let sec = pomodoroTime%60;
+
+document.getElementById("pomodoroTimer").innerText =
+`${min}:${sec.toString().padStart(2,'0')}`;
+
+if(pomodoroTime <= 0){
+clearInterval(pomodoroInterval);
+alert("Focus Session Complete!");
+}
+},1000);
+}
+
+function resetPomodoro(){
+pomodoroTime = 1500;
+document.getElementById("pomodoroTimer").innerText="25:00";
+}
+
+<button class="tabbtn" onclick="show('water', this)">💧 Water</button>
+
+<div id="water" class="tab" style="display:none;">
+<div class="card">
+
+<h2>💧 Water Tracker</h2>
+
+<h1 id="waterCount">0</h1>
+
+<button class="add" onclick="addWater()">
++1 Glass
+</button>
+
+</div>
+</div>
+
+let water = Number(localStorage.getItem("water") || 0);
+
+function addWater(){
+water++;
+localStorage.setItem("water",water);
+document.getElementById("waterCount").innerText = water;
+}
+
+window.addEventListener("load",()=>{
+document.getElementById("waterCount").innerText = water;
+});
+
+<button class="tabbtn" onclick="show('meals', this)">🥗 Meals</button>
+
+<div id="meals" class="tab" style="display:none;">
+<div class="card">
+
+<h2>🥗 Meal Planner</h2>
+
+<input id="mealInput"
+placeholder="Add meal">
+
+<button class="add"
+onclick="addMeal()">
+Add Meal
+</button>
+
+<div id="mealList"></div>
+
+</div>
+</div>
+
+let meals =
+JSON.parse(localStorage.getItem("meals")||"[]");
+
+function addMeal(){
+
+let meal =
+document.getElementById("mealInput").value;
+
+if(!meal) return;
+
+meals.push(meal);
+
+localStorage.setItem(
+"meals",
+JSON.stringify(meals)
+);
+
+renderMeals();
+
+document.getElementById("mealInput").value="";
+}
+
+function renderMeals(){
+
+let box =
+document.getElementById("mealList");
+
+box.innerHTML="";
+
+meals.forEach(m=>{
+box.innerHTML +=
+`<div class="item">🥗 ${m}</div>`;
+});
+}
+
+window.addEventListener("load",renderMeals);
+
+<button class="tabbtn"
+onclick="show('achievements', this)">
+🏆 Achievements
+</button>
+
+<div id="achievements"
+class="tab"
+style="display:none;">
+
+<div class="card">
+
+<h2>🏆 Achievements</h2>
+
+<div id="achievementList">
+
+<div class="item">
+⭐ First Task Added
+</div>
+
+<div class="item">
+🏃 First Run Saved
+</div>
+
+<div class="item">
+💧 10 Glasses Drank
+</div>
+
+</div>
+
+</div>
+</div>
+
+<button class="tabbtn"
+onclick="exportData()">
+📤 Export
+</button>
+
+function exportData(){
+
+const data = {
+
+tasks,
+plans,
+runs,
+meals,
+needs,
+wants,
+savings,
+water
+
+};
+
+const blob =
+new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+const a =
+document.createElement("a");
+
+a.href =
+URL.createObjectURL(blob);
+
+a.download =
+"cynflow-backup.json";
+
+a.click();
+}
